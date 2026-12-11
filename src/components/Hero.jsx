@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useRef } from 'react'
 import {
   motion,
   useMotionValueEvent,
@@ -7,161 +7,14 @@ import {
   useTransform,
 } from 'framer-motion'
 import { site } from '../data'
-
-/* tiny deterministic random so SSR / re-renders never shuffle the scene */
-function rng(seed) {
-  let s = seed
-  return () => {
-    s = (s * 16807) % 2147483647
-    return (s - 1) / 2147483646
-  }
-}
-
-function Footage() {
-  const { buildings, dust } = useMemo(() => {
-    const r = rng(42)
-    const make = (count, minH, maxH, minW, maxW) => {
-      const out = []
-      let x = -20
-      for (let i = 0; i < count; i++) {
-        const w = minW + r() * (maxW - minW)
-        const h = minH + r() * (maxH - minH)
-        out.push({ x, w, h, lit: r() })
-        x += w + r() * 6
-      }
-      return out
-    }
-    return {
-      buildings: {
-        far: make(42, 60, 200, 24, 56),
-        near: make(24, 90, 290, 44, 96),
-      },
-      dust: Array.from({ length: 34 }, () => ({
-        left: r() * 100,
-        top: 30 + r() * 70,
-        size: 1 + r() * 3,
-        dur: 6 + r() * 9,
-        delay: -r() * 12,
-        dx: -40 + r() * 80,
-      })),
-    }
-  }, [])
-
-  return (
-    <div className="absolute inset-0 overflow-hidden">
-      {/* dusk sky */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg,#070b1e 0%,#1a1740 34%,#5b2a5e 58%,#d4553f 80%,#ffb36b 100%)',
-        }}
-      />
-      {/* drifting colour */}
-      <div className="blob" style={{ width: '55vw', height: '55vw', left: '-10%', top: '-10%', background: 'rgba(110,70,255,.45)' }} />
-      <div className="blob" style={{ width: '45vw', height: '45vw', right: '-8%', top: '10%', background: 'rgba(255,90,54,.35)', animationDelay: '-5s' }} />
-      <div className="blob" style={{ width: '40vw', height: '40vw', left: '30%', bottom: '-12%', background: 'rgba(255,178,62,.4)', animationDelay: '-9s' }} />
-
-      {/* moon */}
-      <div
-        className="absolute rounded-full"
-        style={{
-          width: 'min(16vw,180px)',
-          height: 'min(16vw,180px)',
-          right: '18%',
-          top: '16%',
-          background: 'radial-gradient(circle at 35% 35%,#fff7e0,#ffd9a0 60%,#f0a65a)',
-          boxShadow: '0 0 90px 30px rgba(255,200,130,.35)',
-        }}
-      />
-
-      {/* projector beam */}
-      <div
-        className="beam absolute left-1/2 top-0 h-[85%] w-[70%] -translate-x-1/2"
-        style={{
-          clipPath: 'polygon(46% 0, 54% 0, 100% 100%, 0 100%)',
-          background:
-            'linear-gradient(180deg,rgba(255,236,200,.55),rgba(255,236,200,.05) 80%)',
-        }}
-      />
-
-      {/* skyline */}
-      {['far', 'near'].map((layer) => (
-        <svg
-          key={layer}
-          className="absolute bottom-0 left-0 w-full"
-          style={{ height: layer === 'far' ? '34%' : '30%' }}
-          viewBox="0 0 1600 320"
-          preserveAspectRatio="none"
-        >
-          {buildings[layer].map((b, i) => (
-            <g key={i}>
-              <rect
-                x={b.x}
-                y={320 - b.h}
-                width={b.w}
-                height={b.h}
-                fill={layer === 'far' ? '#1b1230' : '#08060f'}
-              />
-              {layer === 'near' && b.lit > 0.35 &&
-                Array.from({ length: Math.floor(b.h / 38) }).map((_, j) => (
-                  <rect
-                    key={j}
-                    x={b.x + 8 + (j % 3) * 22}
-                    y={320 - b.h + 12 + j * 26}
-                    width="8"
-                    height="10"
-                    fill="#ffd28a"
-                    opacity={(j * 7 + i * 3) % 5 === 0 ? 0.9 : 0.25}
-                  />
-                ))}
-            </g>
-          ))}
-        </svg>
-      ))}
-
-      {/* dust in the beam */}
-      {dust.map((d, i) => (
-        <span
-          key={i}
-          className="dust"
-          style={{
-            left: `${d.left}%`,
-            top: `${d.top}%`,
-            width: d.size,
-            height: d.size,
-            animationDuration: `${d.dur}s`,
-            animationDelay: `${d.delay}s`,
-            '--dx': `${d.dx}px`,
-          }}
-        />
-      ))}
-
-      {/* vignette */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65) 100%)',
-        }}
-      />
-    </div>
-  )
-}
+import cameraPortrait from '../assets/cinematic-monochrome-camera.png'
+import notebookVideo from '../assets/hand-writing-notebook.mp4'
 
 function Aperture() {
-  const blades = Array.from({ length: 8 })
   return (
     <svg viewBox="-100 -100 200 200" className="h-full w-full">
-      <defs>
-        <radialGradient id="lens" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#000" stopOpacity="0" />
-          <stop offset="70%" stopColor="#000" stopOpacity="0" />
-          <stop offset="100%" stopColor="#ffb23e" stopOpacity="0.35" />
-        </radialGradient>
-      </defs>
       <circle r="96" fill="none" stroke="#efe9dd" strokeOpacity=".5" strokeWidth=".6" />
-      <circle r="88" fill="url(#lens)" stroke="#efe9dd" strokeOpacity=".25" strokeWidth=".4" />
+      <circle r="88" fill="none" stroke="#efe9dd" strokeOpacity=".25" strokeWidth=".4" />
       {Array.from({ length: 48 }).map((_, i) => (
         <line
           key={i}
@@ -175,19 +28,6 @@ function Aperture() {
           transform={`rotate(${i * 7.5})`}
         />
       ))}
-      {blades.map((_, i) => (
-        <path
-          key={i}
-          d="M 0 -62 L 52 -34 L 30 -4 Z"
-          fill="#0a0a0a"
-          fillOpacity=".35"
-          stroke="#efe9dd"
-          strokeOpacity=".18"
-          strokeWidth=".5"
-          transform={`rotate(${i * 45})`}
-        />
-      ))}
-      <circle r="6" fill="none" stroke="#ffb23e" strokeWidth=".8" />
     </svg>
   )
 }
@@ -215,14 +55,13 @@ export default function Hero() {
     restDelta: 0.0005,
   })
 
-  // iris + footage
+  // footage
   const irisR = useTransform(p, [0, 0.5], [2, 140])
-  const clipPath = useTransform(irisR, (v) => `circle(${v}% at 50% 50%)`)
-  const footScale = useTransform(p, [0, 0.55, 1], [2.1, 1.1, 1])
+  const clipPath = useTransform(irisR, (v) => `circle(${v}% at 51% 56%)`)
+  const initialShotOpacity = useTransform(p, [0, 0.08], [1, 0])
   const ringScale = useTransform(p, [0, 0.5], [1, 14])
   const ringOpacity = useTransform(p, [0, 0.36, 0.5], [1, 1, 0])
   const ringRotate = useTransform(p, [0, 0.5], [0, 140])
-
   // title splitting apart
   const leftX = useTransform(p, [0.04, 0.4], ['0vw', '-75vw'])
   const rightX = useTransform(p, [0.04, 0.4], ['0vw', '75vw'])
@@ -254,47 +93,69 @@ export default function Hero() {
     <section ref={ref} id="top" className="relative h-[520vh]">
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-ink">
         <motion.div style={{ opacity: stageOpacity }} className="absolute inset-0">
-          {/* footage seen through the opening iris */}
+          {/* initial camera-focused hero shot */}
+          <motion.div
+            style={{ opacity: initialShotOpacity }}
+            className="absolute inset-0"
+          >
+            <img
+              src={cameraPortrait}
+              alt="A cinematic videographer holding a massive camera lens"
+              className="absolute inset-0 h-full w-full scale-[1.35] object-cover opacity-90 blur-[2px]"
+              style={{ transform: 'translateY(-8.2vh)' }}
+            />
+          </motion.div>
+
+          {/* full-cover scene revealed by the opening lens */}
           <motion.div style={{ clipPath }} className="absolute inset-0">
-            <motion.div style={{ scale: footScale }} className="absolute inset-0">
-              <Footage />
-            </motion.div>
+            <video
+              src={notebookVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
           </motion.div>
 
           {/* aperture ring */}
           <motion.div
             style={{ scale: ringScale, opacity: ringOpacity, rotate: ringRotate }}
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[min(78vh,78vw)] w-[min(78vh,78vw)] -translate-x-1/2 -translate-y-1/2"
+            className="pointer-events-none absolute left-[51%] top-[56%] h-[min(38vh,38vw)] w-[min(38vh,38vw)] -translate-x-1/2 -translate-y-1/2"
           >
             <Aperture />
+            <span className="absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff5a36] mix-blend-screen" />
           </motion.div>
 
           {/* split title */}
           <motion.div
             style={{ opacity: titleOpacity }}
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center mix-blend-difference"
+            className="pointer-events-none absolute left-[51%] top-[56%] flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center mix-blend-difference"
           >
-            <motion.div style={{ x: leftX }} className="overflow-hidden">
-              <motion.h1
-                initial={{ y: '110%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-                className="font-display text-[clamp(3.8rem,17vw,16rem)] font-light leading-[0.85] tracking-tight text-paper"
-              >
-                {site.first}
-              </motion.h1>
-            </motion.div>
-            <motion.div style={{ x: rightX }} className="overflow-hidden">
-              <motion.h1
-                aria-hidden
-                initial={{ y: '110%' }}
-                animate={{ y: 0 }}
-                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
-                className="font-display text-[clamp(3.8rem,17vw,16rem)] font-semibold italic leading-[0.85] tracking-tight text-paper"
-              >
-                {site.last}
-              </motion.h1>
-            </motion.div>
+            <div className="w-fit text-left">
+              <motion.div style={{ x: leftX }} className="overflow-hidden">
+                <motion.h1
+                  initial={{ y: '110%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+                  className="font-display text-[8.987rem] font-medium leading-[0.85] tracking-tight text-paper"
+                >
+                  {site.first}
+                </motion.h1>
+              </motion.div>
+              <motion.div style={{ x: rightX }} className="overflow-hidden">
+                <motion.h1
+                  aria-hidden
+                  initial={{ y: '110%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
+                  className="font-display text-[2.995rem] font-normal italic leading-[0.85] tracking-tight text-paper"
+                >
+                  {site.last}
+                </motion.h1>
+              </motion.div>
+            </div>
           </motion.div>
 
           {/* letterbox bars */}

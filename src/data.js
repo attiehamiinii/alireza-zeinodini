@@ -5,8 +5,8 @@
 
 export const site = {
   name: 'Alireza Zeinodini',
-  first: 'ALIREZA',
-  last: 'ZEINODINI',
+  first: 'Alireza',
+  last: 'Zeinodini',
   role: 'Screenwriter',
   location: 'Toronto, Canada',
   email: 'hello@alirezazeinodini.ca',
