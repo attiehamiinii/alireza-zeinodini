@@ -10,7 +10,20 @@ export const site = {
   role: 'Screenwriter',
   location: 'Toronto, Canada',
   email: 'hello@alirezazeinodini.ca',
-  heroLines: ['Stories that', 'refuse to stay', 'on the page.'],
+  // shown over the hand-writing footage in the hero,
+  // two screens of paragraphs; the first line of screen one is the large lead
+  intro: [
+    [
+      'Life is a mysterious thing.',
+      'Each of us sees it, hears it, interprets it, and speaks of it from our own unique perspective.',
+      'Life as seen through the eyes of a lion, whose nature embodies ferocity and courage and who fears nothing, is vastly different from that of a gazelle, which may live nearby yet spends most of its life in fear of becoming prey.',
+      'Geography, culture, family, and the circumstances we encounter shape us differently from one another, creating a unique life experience for each of us.',
+    ],
+    [
+      'I am Alireza, and I am passionate about writing. I love writing about real lives and their bitter and sweet moments—stories that draw you in, allowing your mind and soul to become immersed in them, even if only for a little while, and inviting you to discover another side of life.',
+      'Perhaps with a smile tinged with bitterness, or perhaps with a courage born of anger…',
+    ],
+  ],
   bio: [
     'I write character-driven genre features and limited series — stories where one small, human decision collides with something much bigger than the person making it.',
     'Born between two languages and now writing in a third, I am drawn to characters who live in the gap: immigrants, night-shift workers, people who hear what others miss. Every script starts as a single image and a single question.',

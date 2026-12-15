@@ -40,6 +40,39 @@ function Bracket({ className }) {
   )
 }
 
+// one screen of the intro, faded in/out over its slice of the scroll
+function Phase({ p, start, end, paragraphs, hasLead }) {
+  const fade = (end - start) * 0.2
+  const opacity = useTransform(p, [start, start + fade, end - fade, end], [0, 1, 1, 0])
+  const y = useTransform(p, [start, end], ['3vh', '-3vh'])
+  const filter = useTransform(
+    p,
+    [start, start + fade, end - fade, end],
+    ['blur(8px)', 'blur(0px)', 'blur(0px)', 'blur(8px)'],
+  )
+  return (
+    <motion.div
+      style={{ opacity, y, filter }}
+      className="absolute flex max-w-3xl flex-col gap-5 px-8 text-center font-display font-light text-paper drop-shadow-[0_4px_30px_rgba(0,0,0,.8)] sm:gap-6"
+    >
+      {paragraphs.map((text, i) =>
+        hasLead && i === 0 ? (
+          <p key={i} className="mb-2 text-[clamp(2rem,5vw,4.5rem)] italic leading-[1.05]">
+            {text}
+          </p>
+        ) : (
+          <p key={i} className="text-[clamp(1rem,1.7vw,1.5rem)] leading-[1.45]">
+            {text}
+          </p>
+        ),
+      )}
+    </motion.div>
+  )
+}
+
+const INTRO_START = 0.44
+const INTRO_END = 0.97
+
 export default function Hero() {
   const ref = useRef(null)
   const tcRef = useRef(null)
@@ -56,24 +89,24 @@ export default function Hero() {
   })
 
   // footage
-  const irisR = useTransform(p, [0, 0.5], [2, 140])
+  const irisR = useTransform(p, [0, 0.35], [2, 140])
   const clipPath = useTransform(irisR, (v) => `circle(${v}% at 51% 56%)`)
-  const initialShotOpacity = useTransform(p, [0, 0.08], [1, 0])
-  const ringScale = useTransform(p, [0, 0.5], [1, 14])
-  const ringOpacity = useTransform(p, [0, 0.36, 0.5], [1, 1, 0])
-  const ringRotate = useTransform(p, [0, 0.5], [0, 140])
+  const initialShotOpacity = useTransform(p, [0, 0.056], [1, 0])
+  const ringScale = useTransform(p, [0, 0.35], [1, 14])
+  const ringOpacity = useTransform(p, [0, 0.25, 0.35], [1, 1, 0])
+  const ringRotate = useTransform(p, [0, 0.35], [0, 140])
   // title splitting apart
-  const leftX = useTransform(p, [0.04, 0.4], ['0vw', '-75vw'])
-  const rightX = useTransform(p, [0.04, 0.4], ['0vw', '75vw'])
-  const titleOpacity = useTransform(p, [0.28, 0.42], [1, 0])
-  const hintOpacity = useTransform(p, [0, 0.1], [1, 0])
+  const leftX = useTransform(p, [0.028, 0.28], ['0vw', '-75vw'])
+  const rightX = useTransform(p, [0.028, 0.28], ['0vw', '75vw'])
+  const titleOpacity = useTransform(p, [0.196, 0.294], [1, 0])
+  const hintOpacity = useTransform(p, [0, 0.07], [1, 0])
 
-  // letterbox + final line
-  const barH = useTransform(p, [0.5, 0.66], ['0vh', '11vh'])
-  const lineOpacity = useTransform(p, [0.58, 0.7, 0.86, 0.96], [0, 1, 1, 0])
-  const lineScale = useTransform(p, [0.58, 0.72, 0.86, 1], [0.88, 1, 1.05, 1.9])
-  const lineBlur = useTransform(p, [0.86, 1], ['blur(0px)', 'blur(16px)'])
-  const stageOpacity = useTransform(p, [0.93, 1], [1, 0])
+  // letterbox + intro text
+  const barH = useTransform(p, [0.35, 0.45], ['0vh', '11vh'])
+  // darken the footage so the intro text stays readable
+  const dimOpacity = useTransform(p, [0.38, 0.46], [0, 0.6])
+  const stageOpacity = useTransform(p, [0.96, 1], [1, 0])
+  const slice = (INTRO_END - INTRO_START) / site.intro.length
 
   // sprockets roll with scroll
   const sprocketY = useTransform(p, [0, 1], ['0px', '-2400px'])
@@ -90,7 +123,7 @@ export default function Hero() {
   })
 
   return (
-    <section ref={ref} id="top" className="relative h-[520vh]">
+    <section ref={ref} id="top" className="relative h-[700vh]">
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-ink">
         <motion.div style={{ opacity: stageOpacity }} className="absolute inset-0">
           {/* initial camera-focused hero shot */}
@@ -158,26 +191,29 @@ export default function Hero() {
             </div>
           </motion.div>
 
+          {/* dim layer over the footage */}
+          <motion.div
+            style={{ opacity: dimOpacity }}
+            className="pointer-events-none absolute inset-0 bg-black"
+          />
+
+          {/* intro passages over the footage */}
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            {site.intro.map((paragraphs, i) => (
+              <Phase
+                key={i}
+                p={p}
+                paragraphs={paragraphs}
+                hasLead={i === 0}
+                start={INTRO_START + i * slice}
+                end={INTRO_START + (i + 1) * slice}
+              />
+            ))}
+          </div>
+
           {/* letterbox bars */}
           <motion.div style={{ height: barH }} className="absolute inset-x-0 top-0 bg-black" />
           <motion.div style={{ height: barH }} className="absolute inset-x-0 bottom-0 bg-black" />
-
-          {/* closing line */}
-          <motion.div
-            style={{ opacity: lineOpacity, scale: lineScale, filter: lineBlur }}
-            className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
-          >
-            <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.35em] text-amber sm:text-xs">
-              {site.role} &middot; {site.location}
-            </p>
-            <h2 className="font-display text-[clamp(2.4rem,8.5vw,8rem)] font-light italic leading-[0.95] text-paper drop-shadow-[0_6px_40px_rgba(0,0,0,.6)]">
-              {site.heroLines.map((l) => (
-                <span key={l} className="block">
-                  {l}
-                </span>
-              ))}
-            </h2>
-          </motion.div>
 
           {/* sprocket edges */}
           {['left-0', 'right-0'].map((side) => (
