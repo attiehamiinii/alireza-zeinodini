@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { projects, site } from '../data'
 import PosterArt from './PosterArt'
@@ -173,7 +173,103 @@ function Dot({ t, i }) {
   return <motion.span style={{ opacity, scale }} className="block h-1.5 w-1.5 rounded-full bg-amber" />
 }
 
+// the pinned zoom slideshow needs a wide screen; below lg, projects stack
+const DESKTOP = '(min-width: 1024px)'
+function useIsDesktop() {
+  const [desktop, setDesktop] = useState(() => window.matchMedia(DESKTOP).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP)
+    const onChange = () => setDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+  return desktop
+}
+
+function StackedCard({ project, i }) {
+  const mailto = `mailto:${site.email}?subject=${encodeURIComponent(
+    `Script request: ${project.title}`,
+  )}`
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-10% 0px' }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto max-w-3xl"
+      aria-label={project.title}
+    >
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-sm border border-paper/15 bg-ink shadow-[0_30px_80px_-30px_rgba(0,0,0,.9)]">
+        <Art project={project} />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <span className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.25em] text-amber sm:bottom-5 sm:left-6 sm:text-xs">
+          {String(i + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}
+        </span>
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] sm:text-xs">
+        {project.genre.map((g) => (
+          <span key={g} className="rounded-full border border-paper/30 px-3 py-1 text-paper/80">
+            {g}
+          </span>
+        ))}
+        <span className="rounded-full bg-amber px-3 py-1 text-ink">{project.status}</span>
+      </div>
+
+      <h3 className="mt-4 font-display text-[clamp(2.4rem,10vw,4.5rem)] font-light leading-[0.95] tracking-tight text-paper">
+        {project.title}
+      </h3>
+
+      <p className="mt-4 font-display text-xl italic leading-snug text-paper/85 sm:text-2xl">
+        {project.logline}
+      </p>
+
+      {project.synopsis && (
+        <div className="mt-4 space-y-3 text-[15px] leading-relaxed text-paper/75 sm:text-base">
+          {project.synopsis.map((para) => (
+            <p key={para}>{para}</p>
+          ))}
+        </div>
+      )}
+
+      {project.themes && (
+        <div className="mt-5 font-mono text-[11px] uppercase tracking-[0.18em]">
+          <span className="text-paper/40">Themes</span>
+          <p className="mt-1 leading-relaxed text-paper/90">{project.themes.join(' · ')}</p>
+        </div>
+      )}
+
+      <a
+        href={mailto}
+        className="group mt-7 inline-flex items-center gap-3 rounded-full border border-paper/40 px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-paper transition-colors hover:bg-paper hover:text-ink"
+      >
+        Request the script
+        <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+      </a>
+    </motion.article>
+  )
+}
+
+function StackedProjects() {
+  return (
+    <section id="work" className="relative bg-ink px-5 pb-12 pt-28 sm:px-10 sm:pt-32">
+      <p className="mx-auto max-w-3xl font-mono text-[10px] uppercase tracking-[0.3em] text-paper/60 sm:text-xs">
+        Selected work
+      </p>
+      <div className="mt-8 space-y-24 sm:space-y-28">
+        {projects.map((p, i) => (
+          <StackedCard key={p.id} project={p} i={i} />
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export default function Projects() {
+  return useIsDesktop() ? <PinnedProjects /> : <StackedProjects />
+}
+
+function PinnedProjects() {
   const ref = useRef(null)
   const { scrollYProgress: g } = useScroll({
     target: ref,

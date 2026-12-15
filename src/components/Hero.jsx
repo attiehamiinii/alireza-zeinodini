@@ -174,7 +174,7 @@ export default function Hero() {
                   initial={{ y: '110%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-                  className="font-display text-[8.987rem] font-medium leading-[0.85] tracking-tight text-paper"
+                  className="font-display text-[clamp(4.25rem,23vw,8.987rem)] font-medium leading-[0.85] tracking-tight text-paper"
                 >
                   {site.first}
                 </motion.h1>
@@ -185,7 +185,7 @@ export default function Hero() {
                   initial={{ y: '110%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.35 }}
-                  className="font-display text-[2.995rem] font-normal italic leading-[0.85] tracking-tight text-paper"
+                  className="font-display text-[clamp(1.42rem,7.67vw,2.995rem)] font-normal italic leading-[0.85] tracking-tight text-paper"
                 >
                   {site.last}
                 </motion.h1>
@@ -234,13 +234,13 @@ export default function Hero() {
             <Bracket className="bottom-0 right-0 border-b border-r" />
             <motion.div
               style={{ opacity: recOpacity }}
-              className="absolute left-3 top-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80 sm:left-6 sm:top-6 sm:text-xs"
+              className="absolute left-3 top-14 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80 sm:left-6 sm:top-6 sm:text-xs"
             >
               <span className="rec-dot h-2 w-2 rounded-full bg-ember" /> REC
             </motion.div>
             <div
               ref={tcRef}
-              className="absolute right-3 top-3 font-mono text-[10px] tracking-[0.15em] text-paper/80 sm:right-6 sm:top-6 sm:text-xs"
+              className="absolute right-3 top-14 font-mono text-[10px] tracking-[0.15em] text-paper/80 sm:right-6 sm:top-6 sm:text-xs"
             >
               00:00:00:00
             </div>
