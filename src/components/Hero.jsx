@@ -100,6 +100,8 @@ export default function Hero() {
   const rightX = useTransform(p, [0.028, 0.28], ['0vw', '75vw'])
   const titleOpacity = useTransform(p, [0.196, 0.294], [1, 0])
   const hintOpacity = useTransform(p, [0, 0.07], [1, 0])
+  // REC shows on load, then clears out of the way of the nav name
+  const recOpacity = useTransform(p, [0, 0.03], [1, 0])
 
   // letterbox + intro text
   const barH = useTransform(p, [0.35, 0.45], ['0vh', '11vh'])
@@ -230,9 +232,12 @@ export default function Hero() {
             <Bracket className="right-0 top-0 border-r border-t" />
             <Bracket className="bottom-0 left-0 border-b border-l" />
             <Bracket className="bottom-0 right-0 border-b border-r" />
-            <div className="absolute left-3 top-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80 sm:left-6 sm:top-6 sm:text-xs">
+            <motion.div
+              style={{ opacity: recOpacity }}
+              className="absolute left-3 top-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/80 sm:left-6 sm:top-6 sm:text-xs"
+            >
               <span className="rec-dot h-2 w-2 rounded-full bg-ember" /> REC
-            </div>
+            </motion.div>
             <div
               ref={tcRef}
               className="absolute right-3 top-3 font-mono text-[10px] tracking-[0.15em] text-paper/80 sm:right-6 sm:top-6 sm:text-xs"

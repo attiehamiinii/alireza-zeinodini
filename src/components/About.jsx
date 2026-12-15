@@ -1,25 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { site } from '../data'
-
-function CountUp({ to }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-20% 0px' })
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    if (!inView) return
-    let raf
-    const start = performance.now()
-    const tick = (now) => {
-      const k = Math.min((now - start) / 1400, 1)
-      setN(Math.round(to * (1 - Math.pow(1 - k, 3))))
-      if (k < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [inView, to])
-  return <span ref={ref}>{n}</span>
-}
 
 function Clapper() {
   const ref = useRef(null)
@@ -113,32 +94,6 @@ export default function About() {
               </motion.p>
             ))}
           </div>
-
-          <motion.dl {...rise} className="mt-14 grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {site.stats.map((s) => (
-              <div key={s.label} className="border-t border-paper/20 pt-4">
-                <dt className="font-display text-5xl font-light text-paper">
-                  <CountUp to={s.value} />
-                </dt>
-                <dd className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/50">
-                  {s.label}
-                </dd>
-              </div>
-            ))}
-          </motion.dl>
-
-          <motion.ul {...rise} className="mt-14 divide-y divide-paper/10 border-y border-paper/10">
-            {site.laurels.map((l) => (
-              <li
-                key={l.name}
-                className="flex items-baseline justify-between gap-4 py-4 transition-colors hover:bg-paper/[0.03]"
-              >
-                <span className="font-display text-xl italic text-paper sm:text-2xl">{l.place}</span>
-                <span className="flex-1 text-right text-sm text-paper/60 sm:text-base">{l.name}</span>
-                <span className="font-mono text-xs text-amber">{l.year}</span>
-              </li>
-            ))}
-          </motion.ul>
         </div>
       </div>
     </section>

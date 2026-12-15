@@ -3,13 +3,17 @@
 //  Names, loglines, laurels and contact info are all placeholders.
 // ─────────────────────────────────────────────────────────────
 
+import shortButPureCover from './assets/short-but-pure.png'
+import parallaxCover from './assets/parallax.png'
+import canadianNightsCover from './assets/canadian-nights.png'
+
 export const site = {
   name: 'Alireza Zeinodini',
   first: 'Alireza',
   last: 'Zeinodini',
   role: 'Screenwriter',
   location: 'Toronto, Canada',
-  email: 'hello@alirezazeinodini.ca',
+  email: 'alireza.script.ca@gmail.com',
   // shown over the hand-writing footage in the hero,
   // two screens of paragraphs; the first line of screen one is the large lead
   intro: [
@@ -24,112 +28,57 @@ export const site = {
       'Perhaps with a smile tinged with bitterness, or perhaps with a courage born of anger…',
     ],
   ],
-  bio: [
-    'I write character-driven genre features and limited series — stories where one small, human decision collides with something much bigger than the person making it.',
-    'Born between two languages and now writing in a third, I am drawn to characters who live in the gap: immigrants, night-shift workers, people who hear what others miss. Every script starts as a single image and a single question.',
-  ],
-  stats: [
-    { value: 9, label: 'Finished scripts' },
-    { value: 4, label: 'Competition laurels' },
-    { value: 2, label: 'Shorts produced' },
-    { value: 6, label: 'Available to read' },
-  ],
-  laurels: [
-    { place: 'Finalist', name: 'Northern Lights Script Lab', year: '2026' },
-    { place: 'Semi-finalist', name: 'Lakeshore Screenplay Awards', year: '2026' },
-    { place: 'Quarter-finalist', name: 'Maple & Reel Feature Contest', year: '2025' },
-    { place: 'Fellow', name: 'Harbourfront Writers’ Room', year: '2025' },
-  ],
-  socials: [
-    { label: 'LinkedIn', href: '#' },
-    { label: 'IMDbPro', href: '#' },
-    { label: 'Instagram', href: '#' },
-  ],
 }
+
+// the About bio repeats the hero's second intro screen ("I am Alireza…")
+site.bio = site.intro[1]
 
 export const projects = [
   {
-    id: 'last-mile',
-    title: 'The Last Mile of Night',
-    genre: ['Thriller'],
-    format: 'Feature',
-    pages: 108,
-    year: 2026,
+    id: 'short-but-pure',
+    title: 'Short but Pure',
+    genre: ['Romantic Drama', 'Social Drama'],
     status: 'Option available',
-    logline:
-      'A night-shift highway dispatcher realizes the voice begging for help on her radio is calling from a road that was closed twenty years ago.',
-    comps: 'Locke meets The Fog',
+    logline: 'A journey toward a new life. An unexpected love that changes everything.',
+    synopsis: [
+      'A man from the Middle East embarks on a perilous journey to Europe in search of a better life. Along the way, he faces unforeseen challenges that test his resilience and determination.',
+      'When he unexpectedly falls in love in Greece, his journey takes an emotional turn. Torn between his hopes for a new beginning and the feelings he never anticipated, he begins to question whether to continue the journey he once believed was his only way forward.',
+    ],
+    themes: ['Love', 'Migration', 'Belonging', 'Sacrifice', 'Human Connection'],
+    cover: shortButPureCover,
     motif: 'road',
     palette: ['#0b1026', '#3b2a5c', '#ff8a3d'],
   },
   {
-    id: 'salt',
-    title: 'Salt Between Us',
-    genre: ['Drama'],
-    format: 'Feature',
-    pages: 102,
-    year: 2026,
-    status: 'Competition finalist',
-    logline:
-      'When a proud grandmother and her estranged granddaughter inherit a failing salt-cod cannery in Newfoundland, they have one winter to save it — or each other.',
-    comps: 'Nomadland meets Brooklyn',
+    id: 'parallax',
+    title: 'Parallax',
+    genre: ['Psychological Drama', 'Mystery'],
+    status: 'Option available',
+    logline: 'The road ends. The truth begins.',
+    synopsis: [
+      'Following a devastating car accident, a man finds himself stranded on an isolated road. Unable to restart his vehicle or contact anyone, he sets out on foot in search of help.',
+      'Through the dense fog, an unexpectedly illuminated house catches his attention. As he approaches, his struggle for survival gradually unfolds into a mysterious journey that challenges his perception of reality and reveals deeper truths about life itself.',
+    ],
+    themes: ['Reality', 'Perception', 'Survival', 'Duality', 'Human Existence'],
+    cover: parallaxCover,
+    // keep the walking figure in the portrait poster crop
+    posterPosition: 'object-[50%_center]',
     motif: 'door',
     palette: ['#0e1a22', '#2f5560', '#f2c98a'],
   },
   {
-    id: 'quiet-frequency',
-    title: 'Quiet Frequency',
-    genre: ['Sci-Fi', 'Mystery'],
-    format: 'Limited series · 6 × 50′',
-    pages: 64,
-    year: 2025,
-    status: 'Pilot + series bible',
-    logline:
-      'In a city that bans sound after dark, a deaf sound engineer discovers the silence is hiding a signal from the future.',
-    comps: 'Severance meets A Quiet Place',
+    id: 'canadian-nights',
+    title: 'Canadian Nights',
+    genre: ['Ensemble Comedy', 'TV Series'],
+    status: 'Option available',
+    logline: 'Different cultures. Different stories. One place to call home.',
+    synopsis: [
+      'A group of immigrants from different cultural backgrounds unexpectedly become neighbours while searching for a place to call home in Canada.',
+      'Despite their contrasting personalities, traditions, and lifestyles, their everyday encounters lead to amusing misunderstandings, unexpected friendships, and memorable adventures. As their lives become increasingly intertwined, they discover the humour, warmth, and unexpected joys of building a new life together.',
+    ],
+    themes: ['Immigration', 'Cultural Diversity', 'Friendship', 'Community', 'Belonging'],
+    cover: canadianNightsCover,
     motif: 'city',
-    palette: ['#060b1a', '#14335a', '#36e0c4'],
-  },
-  {
-    id: 'lighthouse-nine',
-    title: 'Lighthouse Nine',
-    genre: ['Horror'],
-    format: 'Feature',
-    pages: 96,
-    year: 2025,
-    status: 'Seeking producer',
-    logline:
-      'Three weeks into a lighthouse restoration, a crew of strangers finds the lamp still turns every night — and counts them as it does.',
-    comps: 'The Lighthouse meets Midsommar',
-    motif: 'lighthouse',
-    palette: ['#08101a', '#1d3446', '#e8f1ff'],
-  },
-  {
-    id: 'dust-saffron',
-    title: 'Dust & Saffron',
-    genre: ['Adventure', 'Road movie'],
-    format: 'Feature',
-    pages: 112,
-    year: 2025,
-    status: 'Available to read',
-    logline:
-      'Two rival spice smugglers race a monsoon across Rajasthan, carrying a crate worth more than either can afford to open.',
-    comps: 'Wages of Fear meets Paper Moon',
-    motif: 'dunes',
-    palette: ['#2a0f12', '#a8341c', '#ffc857'],
-  },
-  {
-    id: 'seat-14c',
-    title: 'Seat 14C',
-    genre: ['Comedy'],
-    format: 'Feature',
-    pages: 98,
-    year: 2024,
-    status: 'Available to read',
-    logline:
-      'A fear-of-flying wedding planner is trapped on a fourteen-hour flight with the entire wedding party — all of whom still think the wedding is happening.',
-    comps: 'Bridesmaids meets Airplane!',
-    motif: 'plane',
-    palette: ['#10192e', '#4b6cb7', '#ffd1a3'],
+    palette: ['#0c1222', '#3a2d5c', '#ffb347'],
   },
 ]

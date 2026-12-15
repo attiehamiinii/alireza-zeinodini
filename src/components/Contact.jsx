@@ -54,25 +54,10 @@ export default function Contact() {
             <a
               href={`mailto:${site.email}`}
               data-cursor="Email"
-              className="mt-2 inline-block font-display text-2xl text-paper underline decoration-amber decoration-2 underline-offset-8 transition-colors hover:text-amber sm:text-4xl"
+              className="mt-2 inline-block break-all font-display text-2xl text-paper underline decoration-amber decoration-2 underline-offset-8 transition-colors hover:text-amber sm:text-4xl"
             >
               {site.email}
             </a>
-          </div>
-          <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-paper/40">Elsewhere</p>
-            <ul className="mt-3 flex flex-wrap gap-3">
-              {site.socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    className="rounded-full border border-paper/25 px-5 py-2 font-mono text-xs uppercase tracking-[0.2em] transition-colors hover:border-amber hover:text-amber"
-                  >
-                    {s.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-paper/50">
             Producers, managers, agents and directors: tell me which project caught your eye and I&rsquo;ll

@@ -5,6 +5,22 @@ import PosterArt from './PosterArt'
 
 const N = projects.length
 
+// a project's cover photo if it has one, otherwise the code-drawn poster art
+function Art({ project, poster }) {
+  if (project.cover) {
+    return (
+      <img
+        src={project.cover}
+        alt={poster ? `${project.title} cover` : ''}
+        className={`absolute inset-0 h-full w-full object-cover ${
+          poster ? project.posterPosition ?? 'object-[45%_center]' : 'object-center'
+        }`}
+      />
+    )
+  }
+  return <PosterArt motif={project.motif} palette={project.palette} />
+}
+
 /* t: 0 .. N-1 — which project is "on screen" (float while transitioning).
    Each card scales up + blurs away as it leaves, and zooms out of the
    distance as it arrives. */
@@ -55,8 +71,11 @@ function Card({ project, i, t }) {
       className="absolute inset-0 overflow-hidden bg-ink will-change-transform"
       aria-label={project.title}
     >
-      <motion.div style={{ scale: artScale }} className="absolute inset-0 opacity-55">
-        <PosterArt motif={project.motif} palette={project.palette} />
+      <motion.div
+        style={{ scale: artScale }}
+        className={`absolute inset-0 ${project.cover ? 'opacity-70' : 'opacity-55'}`}
+      >
+        <Art project={project} />
       </motion.div>
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/60" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-transparent" />
@@ -80,16 +99,35 @@ function Card({ project, i, t }) {
             {project.title}
           </h3>
 
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/85 sm:text-lg">
+          <p
+            className={`mt-6 max-w-xl leading-relaxed text-paper/85 ${
+              project.synopsis ? 'font-display text-xl italic sm:text-2xl' : 'text-base sm:text-lg'
+            }`}
+          >
             {project.logline}
           </p>
 
-          <dl className="mt-7 grid max-w-xl grid-cols-2 gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60 sm:grid-cols-4">
-            <div><dt className="text-paper/40">Format</dt><dd className="mt-1 text-paper/90">{project.format}</dd></div>
-            <div><dt className="text-paper/40">Pages</dt><dd className="mt-1 text-paper/90">{project.pages}</dd></div>
-            <div><dt className="text-paper/40">Year</dt><dd className="mt-1 text-paper/90">{project.year}</dd></div>
-            <div><dt className="text-paper/40">Comps</dt><dd className="mt-1 normal-case tracking-normal text-paper/90">{project.comps}</dd></div>
-          </dl>
+          {project.synopsis && (
+            <div className="mt-5 max-w-xl space-y-3 text-sm leading-relaxed text-paper/75 sm:text-[15px]">
+              {project.synopsis.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          )}
+
+          {project.themes ? (
+            <div className="mt-6 max-w-xl font-mono text-[11px] uppercase tracking-[0.18em]">
+              <span className="text-paper/40">Themes</span>
+              <p className="mt-1 text-paper/90">{project.themes.join(' · ')}</p>
+            </div>
+          ) : (
+            <dl className="mt-7 grid max-w-xl grid-cols-2 gap-x-8 gap-y-3 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60 sm:grid-cols-4">
+              <div><dt className="text-paper/40">Format</dt><dd className="mt-1 text-paper/90">{project.format}</dd></div>
+              <div><dt className="text-paper/40">Pages</dt><dd className="mt-1 text-paper/90">{project.pages}</dd></div>
+              <div><dt className="text-paper/40">Year</dt><dd className="mt-1 text-paper/90">{project.year}</dd></div>
+              <div><dt className="text-paper/40">Comps</dt><dd className="mt-1 normal-case tracking-normal text-paper/90">{project.comps}</dd></div>
+            </dl>
+          )}
 
           <a
             href={mailto}
@@ -105,8 +143,8 @@ function Card({ project, i, t }) {
           style={{ rotate: posterRot, y: posterY }}
           className="relative hidden justify-self-center lg:block"
         >
-          <div className="aspect-[4/5] w-[min(26vw,380px)] overflow-hidden rounded-sm border border-paper/20 shadow-[0_40px_120px_-20px_rgba(0,0,0,.9)]">
-            <PosterArt motif={project.motif} palette={project.palette} />
+          <div className="relative aspect-[4/5] w-[min(26vw,380px)] overflow-hidden rounded-sm border border-paper/20 shadow-[0_40px_120px_-20px_rgba(0,0,0,.9)]">
+            <Art project={project} poster />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5">
               <p className="font-display text-2xl italic text-paper">{project.title}</p>
